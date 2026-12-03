@@ -65,9 +65,9 @@ function tube(xf, L, R, N) {
 function flower(cx, cy, cz, ax, ay, L, phase) {
   const xf = xform(cx, cy, cz, ax, ay);
   for (let i = 0; i < 5; i++)
-    petal(xf, phase + i * TAU / 5 + rnd(-0.06, 0.06), L * rnd(0.94, 1.06), L * 0.5, 0.55, 0.22, 1400);
-  tube(xf, L, 0.085 * L, 1100);
-  for (let i = 0; i < 120; i++) {
+    petal(xf, phase + i * TAU / 5 + rnd(-0.06, 0.06), L * rnd(0.94, 1.06), L * 0.5, 0.55, 0.22, 1760);
+  tube(xf, L, 0.085 * L, 1380);
+  for (let i = 0; i < 150; i++) {
     const r = 0.02 * L * rand(), th = rand() * TAU;
     put(xf([Math.cos(th) * r, Math.sin(th) * r, 0.03 * L]), [0.7, 0.82, 0.45]);
   }
@@ -76,7 +76,7 @@ function flower(cx, cy, cz, ax, ay, L, phase) {
 
 function bud(cx, cy, cz, ax, ay, L) {
   const xf = xform(cx, cy, cz, ax, ay);
-  for (let i = 0; i < 1100; i++) {
+  for (let i = 0; i < 1380; i++) {
     const s = rand(), th = rand() * TAU;
     const r = 0.085 * L * Math.sin(Math.PI * Math.pow(s, 0.8)) * (0.9 + 0.1 * rand());
     const c = mix([0.45, 0.6, 0.25], [0.97, 0.92, 0.7], smooth(0.4, 0.9, s));
@@ -86,7 +86,7 @@ function bud(cx, cy, cz, ax, ay, L) {
 
 function leaf(cx, cy, cz, ax, ay, L) {
   const xf = xform(cx, cy, cz, ax, ay);
-  for (let i = 0; i < 2400; i++) {
+  for (let i = 0; i < 3000; i++) {
     const u = rand(), v = rnd(-1, 1);
     const w = 0.34 * L * Math.pow(Math.sin(Math.PI * Math.pow(u, 0.8)), 0.7);
     let c = mix([0.12, 0.32, 0.1], [0.3, 0.55, 0.2], 0.5 + 0.5 * v * u);
@@ -116,7 +116,7 @@ const FLW = [
 for (const f of FLW) {
   const xf = flower(f.c[0], f.c[1], f.c[2], f.ax, f.ay, f.L, f.ph);
   const back = xf([0, 0, -0.35 * f.L]);
-  stem(root, [(root[0] + back[0]) / 2, -0.8, (root[2] + back[2]) / 2 - 0.4], back, 0.03, 1100);
+  stem(root, [(root[0] + back[0]) / 2, -0.8, (root[2] + back[2]) / 2 - 0.4], back, 0.03, 1380);
 }
 bud(0.28, 0.95, -0.1, 0.5, 0.0, 0.8);
 bud(-0.4, 0.9, -0.2, -0.6, 0.3, 0.75);
